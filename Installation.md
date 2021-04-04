@@ -25,7 +25,9 @@ Pin-Priority: 600
 * `sudo systemctl enable dnsdist`
 
 # Cert generation
-* `sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/selfsigned.key -out /etc/ssl/certs/selfsigned.crt`
+* `sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/dnsdist/selfsigned.key -out /etc/dnsdist/selfsigned.crt`
+* `sudo chown _dnsdist /etc/dnsdist/selfsigned.key`
+* `sudo chown _dnsdist /etc/dnsdist/selfsigned.crt`
 * `sudo vim /etc/dnsdist/dnsdist.conf`
 * Add then save and close
 ```
