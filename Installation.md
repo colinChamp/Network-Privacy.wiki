@@ -5,7 +5,7 @@
 ```
 recursion yes;
 allow-recursion { 10.0.5.0/24; };
-querlog yes;
+querylog yes;
 ```
 * Check syntax with `named-checkconf`
 * `sudo systemctl start named`
