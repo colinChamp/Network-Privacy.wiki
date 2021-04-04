@@ -33,7 +33,7 @@ Pin-Priority: 600
 ```
 addACL("10.0.5.0/24")
 newServer({address="10.0.5.200", qps=1})
-addDOHLocal("0.0.0.0:443", "/etc/ssl/certs/selfsigned.crt", "/etc/ssl/private/selfsigned.key")
+addDOHLocal("0.0.0.0:443", "/etc/dnsdist/selfsigned.crt", "/etc/dnsdist/selfsigned.key")
 ```
 * `sudo systemctl restart dnsdist`
 * `sudo systemctl enable dnsdist`
