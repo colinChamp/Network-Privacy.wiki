@@ -3,7 +3,6 @@ We will also be using the BIND aka named as our DNS resolver.
 
 ### Prerequisites
 * The Ubuntu server is properly connected to your network
-* The server has a named sudo user
 
 ## DNS Installation
 * Start by installing bind ` sudo apt install bind9 `
