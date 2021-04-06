@@ -1,18 +1,28 @@
-# DNS Installation
-* `sudo apt install bind9`
-* `sudo vim /etc/bind/named.conf.options`
-* Add before the final }; then save and close
+For our case we will be creating a DNS resolver on Ubuntu 20.04
+We will also be using the BIND aka named as our DNS resolver.
+
+### Prerequisites
+* The Ubuntu server is properly connected to your network
+* The server has a named sudo user
+
+## DNS Installation
+* Start by installing bind ` sudo apt install bind9 `
+* Edit the options configuration file: ` sudo vim /etc/bind/named.conf.options `
+  * Add the following config before the final ` }; ` then save and close:
 ```
 recursion yes;
 allow-recursion { 10.0.5.0/24; };
 querylog yes;
 ```
-* Check syntax with `named-checkconf`
-* `sudo systemctl start named`
-* `sudo systemctl enable named`
-* `echo "deb [arch=amd64] http://repo.powerdns.com/ubuntu focal-dnsdist-15 main" | sudo tee /etc/apt/sources.list.d/pdns.list` - Ubuntu 20.04 version
-* `sudo vim /etc/apt/preferences.d/dnsdist`
-* Add then save and close
+* Check syntax is correct with: `named-checkconf`
+* If the syntax check completes start the service: `sudo systemctl start named`
+* And enable it to start on boot: `sudo systemctl enable named`
+
+## DNSdist Install 
+DNSdist is a DNS proxy and load balancer. For this install we will be installing from the source since Ubuntu may not have the latest version.
+* Update the version: `echo "deb [arch=amd64] http://repo.powerdns.com/ubuntu focal-dnsdist-15 main" | sudo tee /etc/apt/sources.list.d/pdns.list` - Ubuntu 20.04 version
+* Edit the apt perferences to ensure the version we want: `sudo vim /etc/apt/preferences.d/dnsdist`
+  * Add the following configuration then save and close:
 ```
 Package: dnsdist*
 Pin: origin repo.powerdns.com
